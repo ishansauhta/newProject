@@ -1,0 +1,258 @@
+import java.util.*;
+
+public class demo {
+    public static void main(String[] args) {
+        int[] n = {9,3,4,5,4,6,8,1,0};
+        int target = 11;
+        String s = "hello \s \n world ";
+         System.out.println(maxProfit(n));
+         System.out.println(missingNumber(n));
+         System.out.println(containsDuplicate(n));
+         System.out.println(Arrays.toString(twoSum(n,target)));
+         System.out.println(isAnagram("anagram","nagaram"));
+         System.out.println(majorityElement(n));
+
+         System.out.println(longestCommonPrefix(new String[]{"flower","flow","flight"}));
+         System.out.println(reverseWords("the sky is blue"));
+
+         System.out.println(s);
+         System.out.println(s.replaceAll("\\s+", ""));
+         System.out.println( 'z' - 'a' );
+         System.out.println( s.charAt(2) );
+
+         // 
+            System.out.println("999999999999999999999");
+        //  String haystack = "sadistic";
+        //  String needle = "sad" ;
+        //  int needleLength = needle.length(); 
+        // int hayLength = haystack.length();
+        // if( needleLength > hayLength){
+        //     System.out.println(-1);
+        // }
+        // for(int i=0;i<hayLength-needleLength + 1 ;i++){
+        //     System.out.println(haystack.substring(i,i + needleLength));
+        //     System.out.println(needle);
+        //     // if(haystack.substring(i, i + needleLength) == needle){ // == compairs memory reference
+        //     if(haystack.substring(i, i + needleLength) == needle){
+        //         System.out.println("hjhjhjh");
+                
+        //     }
+        // }
+
+        // *********
+        String[] strs =  {"c","acc","cc"};
+        // String[] strs ={"flower","flow","flight"};
+        String prefix = strs[0];
+        
+        for(int i=1;i<strs.length;i++){
+            System.out.println(strs[i].indexOf(prefix));
+            while(strs[i].indexOf(prefix) == -1){
+                if(prefix == ""){
+                    System.out.println("empty"); ;
+                }
+                prefix = prefix.substring(0,prefix.length() -1);
+            }    
+        }
+            System.out.println("prefix "+prefix);
+
+    }
+
+    // [7,1,3,4,6,2,1] [6,3,2] [3,4,6,1,5]
+    // #1 Best time to buy and sell stock
+    public static int maxProfit(int[] prices){
+        int minPrice = Integer.MAX_VALUE;
+        int maxProfit = 0;
+
+        for(int price : prices){
+            if(price < minPrice){
+                minPrice = price;
+            }
+
+            if(price - minPrice > maxProfit){
+                maxProfit = price - minPrice;
+            }
+        }
+        return maxProfit;
+    }
+ 
+    // #2 missing number 
+    public static int missingNumber(int[] numList){
+        int n = numList.length;
+        
+        // // 1(brute force)
+        // for(int i = 0; i < n ; i++){
+        //     boolean found = false;
+
+        //     for(int num : numList){
+        //         if(num == i){
+        //             found = true;
+        //             break;
+        //         }
+        //     }
+            
+        //     if(!found){
+        //         return i;
+        //     }
+        // }
+        // return -1;
+
+        // using formula 
+        int sum = n*(n+1)/2;
+        int missing = sum; 
+        for(int num : numList ){
+            missing = missing - num;
+        }
+        return missing;
+    }
+
+    // #3 contains duplicate 
+    public static boolean containsDuplicate(int[] nums) {
+
+        // // (brute force)
+        // int n = nums.length;
+        // for(int i=0; i<n ; i++){
+        //     for(int j=i+1;j<n;j++ ){
+        //         if(nums[i] == nums[j]){
+        //             return true;
+        //         }
+        //     }
+        // }
+        // return false;
+
+
+        //using hashset
+        Set<Integer> numSet = new HashSet<>();
+        
+        for(int num : nums){
+            if (numSet.contains(num)) {
+                return true;
+            }
+            
+            numSet.add(num);
+        }
+
+        return false;
+    }
+    
+
+    //#4  two sum 
+    // hashmap
+    public static int[] twoSum(int[] nums, int target) {
+        Map<Integer,Integer> map = new HashMap<>();
+        
+        for(int i=0;i<nums.length; i++){
+
+            int complement  =  target - nums[i];
+            
+            // check if complement is present in the hashmap or not
+            if(map.containsKey(complement)){
+                return new int[]{map.get(complement),i};
+                
+            }
+
+            map.put(nums[i], i);
+            
+        }
+
+        return new int[]{-1};
+    }
+     
+    // #6 Valid anagram
+    public static boolean isAnagram(String s, String t) {
+        
+        char[] sArray = s.toCharArray();
+        char[] tArray = t.toCharArray();
+
+        if (s.length() != t.length()) {
+            return false;
+        }
+
+        Map<Character, Integer> counts = new HashMap<>();
+
+        // Count every character in s
+        for (char c : sArray) {
+            counts.put(c, counts.getOrDefault(c, 0) + 1);
+        }
+
+        for (char c : tArray) {
+            int remaining = counts.getOrDefault(c, 0) - 1;
+            if (remaining < 0) {
+                return false; // Character missing from s or appears more times in t
+            }
+            counts.put(c, remaining);
+        }
+
+        return true;
+    }
+
+    // #7 First Unique Character
+    public static int firstUniqChar(String s) {
+        Map<Character, Integer> freq = new HashMap<>();
+
+        for (char c : s.toCharArray()) {
+            freq.put(c, freq.getOrDefault(c, 0) + 1);
+        }
+
+        for (int i = 0; i < s.length(); i++) {
+            if (freq.get(s.charAt(i)) == 1) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    // #8. majority element
+    public static  int majorityElement(int[] nums) {
+        Map<Integer, Integer> counts = new HashMap<>();
+        int threshold = nums.length / 2;
+
+        for (int num : nums) {
+            int updatedCount = counts.getOrDefault(num, 0) + 1;
+            if (updatedCount > threshold) {
+                return num;
+            }
+            counts.put(num, updatedCount);
+        }
+
+        return -1; 
+    }
+
+    // #9 longest Common Prefix
+    public static String longestCommonPrefix(String[] strs) {
+        if (strs == null || strs.length == 0) {
+            return "";
+        }
+
+        // Loop through each character position of the first string
+        for (int i = 0; i < strs[0].length(); i++) {
+            char c = strs[0].charAt(i);
+
+            // Compare against the same position in every other string
+            for (int j = 1; j < strs.length; j++) {
+                if (i == strs[j].length() || strs[j].charAt(i) != c) {
+                    return strs[0].substring(0, i);
+                }
+            }
+        }
+
+        // The entire first string matched every other string
+        return strs[0];
+    }
+
+    // #10 reverse words in a string 
+    public static String reverseWords(String s) {
+        String[] words = s.trim().split("\\s+");
+
+        // Append words from last to first using StringBuilder
+        StringBuilder sb = new StringBuilder();
+        for (int i = words.length - 1; i >= 0; i--) {
+            sb.append(words[i]);
+            if (i > 0) {
+                sb.append(' ');
+            }
+        }
+
+        return sb.toString();
+    }
+}

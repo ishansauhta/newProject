@@ -5,55 +5,60 @@ public class demo {
         int[] n = {9,3,4,5,4,6,8,1,0};
         int target = 11;
         String s = "hello \s \n world ";
-         System.out.println(maxProfit(n));
-         System.out.println(missingNumber(n));
-         System.out.println(containsDuplicate(n));
-         System.out.println(Arrays.toString(twoSum(n,target)));
-         System.out.println(isAnagram("anagram","nagaram"));
-         System.out.println(majorityElement(n));
+         System.out.println("#1: "+maxProfit(n));
+         System.out.println("#2: "+missingNumber(n));
+         System.out.println("#3: "+containsDuplicate(n));
+         System.out.println("#4: "+Arrays.toString(twoSum(n,target)));
+         System.out.println("#6: "+isAnagram("anagram","nagaram"));
+         System.out.println("#7: "+firstUniqChar("leetcode likes"));
+         System.out.println("#8: "+majorityElement(n));
 
-         System.out.println(longestCommonPrefix(new String[]{"flower","flow","flight"}));
-         System.out.println(reverseWords("the sky is blue"));
+         System.out.println("#9: "+longestCommonPrefix(new String[]{"flower","flow","flight"}));
+         System.out.println("#10: "+reverseWords("the sky is blue"));
 
          System.out.println(s);
          System.out.println(s.replaceAll("\\s+", ""));
          System.out.println( 'z' - 'a' );
          System.out.println( s.charAt(2) );
 
-         // 
-            System.out.println("999999999999999999999");
-        //  String haystack = "sadistic";
-        //  String needle = "sad" ;
-        //  int needleLength = needle.length(); 
-        // int hayLength = haystack.length();
-        // if( needleLength > hayLength){
-        //     System.out.println(-1);
-        // }
-        // for(int i=0;i<hayLength-needleLength + 1 ;i++){
-        //     System.out.println(haystack.substring(i,i + needleLength));
-        //     System.out.println(needle);
-        //     // if(haystack.substring(i, i + needleLength) == needle){ // == compairs memory reference
-        //     if(haystack.substring(i, i + needleLength) == needle){
-        //         System.out.println("hjhjhjh");
-                
-        //     }
-        // }
+         // is palindrome
+         System.out.println(isPalindrome("ishan"));
+         
 
-        // *********
-        String[] strs =  {"c","acc","cc"};
-        // String[] strs ={"flower","flow","flight"};
-        String prefix = strs[0];
+    //      // *************** ROUGH WORK  ********************
+    //         System.out.println("999999999999999999999");
+    //     //  String haystack = "sadistic";
+    //     //  String needle = "sad" ;
+    //     //  int needleLength = needle.length(); 
+    //     // int hayLength = haystack.length();
+    //     // if( needleLength > hayLength){
+    //     //     System.out.println(-1);
+    //     // }
+    //     // for(int i=0;i<hayLength-needleLength + 1 ;i++){
+    //     //     System.out.println(haystack.substring(i,i + needleLength));
+    //     //     System.out.println(needle);
+    //     //     // if(haystack.substring(i, i + needleLength) == needle){ // == compairs memory reference
+    //     //     if(haystack.substring(i, i + needleLength) == needle){
+    //     //         System.out.println("hjhjhjh");
+                
+    //     //     }
+    //     // }
+
+    //     // ********************
+    //     String[] strs =  {"c","acc","cc"};
+    //     // String[] strs ={"flower","flow","flight"};
+    //     String prefix = strs[0];
         
-        for(int i=1;i<strs.length;i++){
-            System.out.println(strs[i].indexOf(prefix));
-            while(strs[i].indexOf(prefix) == -1){
-                if(prefix == ""){
-                    System.out.println("empty"); ;
-                }
-                prefix = prefix.substring(0,prefix.length() -1);
-            }    
-        }
-            System.out.println("prefix "+prefix);
+    //     for(int i=1;i<strs.length;i++){
+    //         System.out.println(strs[i].indexOf(prefix));
+    //         while(strs[i].indexOf(prefix) == -1){
+    //             if(prefix == ""){
+    //                 System.out.println("empty"); ;
+    //             }
+    //             prefix = prefix.substring(0,prefix.length() -1);
+    //         }    
+    //     }
+    //         System.out.println("prefix "+prefix);
 
     }
 
@@ -254,5 +259,54 @@ public class demo {
         }
 
         return sb.toString();
+    }
+
+    // #11 is Palindrome
+     public static boolean isPalindrome(String s) {
+        s = s.replaceAll("[^a-zA-Z0-9]","").toLowerCase();
+        String rev = "";
+        for(int i=s.length()-1;i>=0;i--){
+            rev += s.charAt(i);
+        }
+        if(s.equals(rev)){
+            return true;
+        }
+        return false;
+    }
+
+    // #12 min stack 
+    class MinStack {
+
+        Stack<Integer> stack;
+        Stack<Integer> minStack;
+
+        public MinStack() {
+            stack = new Stack<>();
+            minStack = new Stack<>();
+        }
+        
+        public void push(int value) {
+            stack.push(value);
+            
+            if(minStack.empty() || minStack.peek() >=  value){
+                minStack.push(value);
+            }
+
+        }
+        
+        public void pop() {
+            int poppedVal = stack.pop();
+            if(minStack.peek() == poppedVal){
+                minStack.pop();
+            }
+        }
+        
+        public int top() {
+            return stack.peek();
+        }
+        
+        public int getMin() {
+            return minStack.peek();
+        }
     }
 }

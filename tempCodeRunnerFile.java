@@ -1,3 +1,2 @@
-import java.util.*;
 
-public class demo {
+        list.addFirst("z");

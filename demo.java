@@ -4,7 +4,7 @@ public class demo {
     public static void main(String[] args) {
         int[] n = {9,3,4,5,4,6,8,1,0};
         int target = 11;
-        String s = "hello \s \n world ";
+        
          System.out.println("#1: "+maxProfit(n));
          System.out.println("#2: "+missingNumber(n));
          System.out.println("#3: "+containsDuplicate(n));
@@ -15,14 +15,23 @@ public class demo {
 
          System.out.println("#9: "+longestCommonPrefix(new String[]{"flower","flow","flight"}));
          System.out.println("#10: "+reverseWords("the sky is blue"));
+         System.out.println("#11: "+isPalindrome("ishan"));
+         System.out.println("#13: "+groupAnagrams(new String[] {"eat","tea","tan","ate","nat","bat"}));
+         System.out.println("#14: "+binarySearch(new int[] {-1,0,3,5,9,12},9));
+         LinkedList<Integer> list1 = new LinkedList<>(List.of(1, 2, 4));
+         LinkedList<Integer> list2 = new LinkedList<>(List.of(1, 3, 4));
+         System.out.println("#15: "+mergeTwoLists(list1, list2)); // [1, 1, 2, 3, 4, 4]
+         System.out.println("#16: "+maxSubArray(new int[]{-2,1,-3,4,-1,2,1,-5,4})); // [1, 1, 2, 3, 4, 4]
 
-         System.out.println(s);
-         System.out.println(s.replaceAll("\\s+", ""));
-         System.out.println( 'z' - 'a' );
-         System.out.println( s.charAt(2) );
+
+
+        // String s = "hello \s \n world ";
+        //  System.out.println(s);
+        //  System.out.println(s.replaceAll("\\s+", ""));
+        //  System.out.println( 'z' - 'a' );
+        //  System.out.println( s.charAt(2) );
 
          // is palindrome
-         System.out.println(isPalindrome("ishan"));
          
 
     //      // *************** ROUGH WORK  ********************
@@ -274,13 +283,13 @@ public class demo {
         return false;
     }
 
-    // #12 min stack 
+    // #12 min stack (min element in stack)
     class MinStack {
 
         Stack<Integer> stack;
-        Stack<Integer> minStack;
+            Stack<Integer> minStack;
 
-        public MinStack() {
+            public MinStack() {
             stack = new Stack<>();
             minStack = new Stack<>();
         }
@@ -309,4 +318,102 @@ public class demo {
             return minStack.peek();
         }
     }
+
+    // #13 Group anagram
+    public static List<List<String>> groupAnagrams(String[] strs) {
+        if(strs == null || strs.length == 0){
+            return new ArrayList<>();
+        }
+
+        Map<String, List<String>> map  = new HashMap<>();
+        for(int i=0;i<strs.length;i++){
+            String freqString = getFreuencyStr(strs[i]);  
+            if(map.containsKey(freqString)){
+                map.get(freqString).add(strs[i]);   
+            }
+            else{
+                List<String> freqList = new ArrayList<>();
+                freqList.add(strs[i]);
+                map.put(freqString,freqList);
+            }
+
+        }
+        System.out.print(map);
+        return new ArrayList<>(map.values());
+        
+    }
+
+    public static String getFreuencyStr(String str){
+        int[] alphabets = new int[26];
+        StringBuilder freqStr = new StringBuilder();
+        for(char c : str.toCharArray()){
+            int k = c - 'a';
+            alphabets[k]++;
+        }
+
+        char c = 'a';
+        for(int i : alphabets){
+            if(i!= 0){
+                freqStr.append(c);
+                freqStr.append(i);
+            }
+            c++;
+        }  
+        return freqStr.toString();
+    }  
+
+    // #14 Binary search
+    public static int binarySearch(int[] nums, int target) {
+        int l = 0;
+        int m = nums.length/2;
+        int h = nums.length-1;
+        if(nums[l] == target){
+            return l;
+        }
+        if(nums[h] == target){
+            return h;
+        }
+        
+        for(int i=0;i<nums.length/2;i++){
+            if(nums[m] == target){
+                return m;
+            }
+
+            if(target < nums[m]){
+                h = m;
+                m = (l+h)/2;
+            }
+            else{
+                l = m;
+            }
+        }
+        return -1;
+    }
+
+    // #15 merge 2 linked list
+    public static LinkedList<Integer> mergeTwoLists(
+            LinkedList<Integer> list1, LinkedList<Integer> list2) {
+
+        LinkedList<Integer> merged = new LinkedList<>();
+        merged.addAll(list1);
+        merged.addAll(list2);
+
+        Collections.sort(merged); // Sorts in ascending order
+        return merged;
+    }
+
+    // #16 Maximum Subarray
+    public static int maxSubArray(int[] nums) {
+        int currentSum = nums[0];
+        int maxSum = nums[0];
+
+        for (int i = 1; i < nums.length; i++) {
+            currentSum = Math.max(nums[i], currentSum + nums[i]);
+
+            maxSum = Math.max(maxSum, currentSum);
+        }
+
+        return maxSum;
+    }
+    
 }
